@@ -11,3 +11,10 @@
 # Remove when jobspy relaxes its markdownify pin to allow >=0.14.1.
 # Upstream: https://github.com/Bunsly/JobSpy
 CVE-2025-46656  # markdownify XSS — blocked by python-jobspy<0.14 pin (remove by 2026-07-01)
+
+# Pillow <=13.0.0 (latest): ImageMath integer divide/modulo of INT32_MIN by -1
+# crashes the process. No patched release exists yet. Not reachable here: Pillow
+# is installed only via fpdf2, and neither this repo nor any installed package
+# uses ImageMath (checked 2026-12-27). Remove when Pillow ships a fix.
+# Advisory: GHSA-rr9w-vmjp-9cg9
+CVE-2026-137940  # Pillow ImageMath crash, no upstream fix (remove by 2027-03-01)
